@@ -1,0 +1,1 @@
+<div class="timeline">{% for h in history %}<div class="event"><strong>{{ h.get_status_display }}</strong><small>{{ h.timestamp|date:'d M Y · H:i' }}</small><p>{{ h.note|default:'Status diperbarui' }}</p></div>{% empty %}<p>Belum ada riwayat.</p>{% endfor %}</div>
