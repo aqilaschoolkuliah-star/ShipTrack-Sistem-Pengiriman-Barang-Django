@@ -1,76 +1,386 @@
-# ShipTrack — Sistem Pengiriman Barang
 
-Project individu Praktikum Rekayasa Perangkat Lunak pertemuan 7–8, tema 3. ShipTrack merupakan aplikasi Django untuk mengelola pelanggan, paket, resi, status, tracking, dan laporan. Pelacakan berdasarkan pembaruan petugas, bukan GPS.
+# ShipTrack - Sistem Pengiriman Barang
 
-## Teknologi
-Python 3.12 (disarankan), Django 5.2 LTS, SQLite, Django ORM, HTML/CSS/JavaScript, Bootstrap 5 dan Chart.js melalui CDN. CSS lokal tetap tersedia tanpa internet; grafik menampilkan daftar nilai bila CDN tidak dapat dimuat. Bahasa Indonesia, Asia/Jakarta, Rupiah, kg.
+## Deskripsi Project
 
-## Instalasi Windows (VS Code)
-1. Ekstrak ZIP hingga folder `ShipTrack_Django` yang berisi `manage.py`. Buka folder tersebut di VS Code.
-2. Pastikan Python 3.12 tersedia dengan `py -3.12 --version` (jika belum, instal Python 3.12).
-3. Jalankan perintah berikut pada terminal PowerShell:
+ShipTrack merupakan aplikasi berbasis web yang dikembangkan untuk memenuhi tugas individu Praktikum Rekayasa Perangkat Lunak Pertemuan 7 dan 8, Tema 3: Sistem Pengiriman Barang.
+
+Aplikasi ini digunakan untuk mengelola data pelanggan, pengiriman barang, nomor resi, pembaruan status, pelacakan paket, riwayat pengiriman, dan laporan operasional.
+
+Pelacakan barang dilakukan berdasarkan pembaruan status oleh petugas, bukan menggunakan GPS secara real-time.
+
+## Identitas Mahasiswa
+
+| Keterangan | Identitas |
+|---|---|
+| Nama | Arsyad Widad Aqila |
+| NIM | G.231.24.0086 |
+| Kelas | A2 |
+| Program Studi | Teknik Informatika |
+| Universitas | Universitas Semarang |
+| Mata Kuliah | Rekayasa Perangkat Lunak |
+| Praktikum | Pertemuan 7 dan 8 |
+| Tema | Sistem Pengiriman Barang |
+
+## Teknologi yang Digunakan
+
+| Teknologi | Versi / Keterangan |
+|---|---|
+| Python | 3.14.4 |
+| Django | 5.2.19 LTS |
+| Database | SQLite |
+| ORM | Django ORM |
+| Frontend | HTML, CSS, JavaScript |
+| CSS Framework | Bootstrap 5.3.3 |
+| Grafik | Chart.js 4.4.8 |
+| Code Editor | Visual Studio Code |
+| Terminal | PowerShell |
+| Version Control | Git dan GitHub |
+| Arsitektur | Model-Template-View (MTV) |
+
+Bootstrap dan Chart.js dimuat melalui CDN. CSS lokal tetap tersedia dan grafik memiliki tampilan alternatif berupa daftar nilai.
+
+## Fitur Utama
+
+- Login dan logout.
+- Autentikasi dan pembatasan hak akses.
+- Dashboard Administrator.
+- Dashboard Petugas.
+- Dashboard Pelanggan.
+- CRUD data pelanggan.
+- CRUD data pengiriman.
+- Pembuatan nomor resi otomatis.
+- Pembaruan status pengiriman.
+- Tracking nomor resi.
+- Riwayat perjalanan paket.
+- Pencarian dan filter data.
+- Laporan pengiriman.
+- Export laporan CSV.
+- Manajemen akun pengguna.
+- Validasi formulir.
+
+## Hak Akses Pengguna
+
+| Fitur | Administrator | Petugas | Pelanggan |
+|---|---|---|---|
+| Login dan Logout | Ya | Ya | Ya |
+| Dashboard | Ya | Ya | Ya |
+| Melihat pelanggan | Ya | Ya | Tidak |
+| Tambah pelanggan | Ya | Ya | Tidak |
+| Edit dan hapus pelanggan | Ya | Tidak | Tidak |
+| Tambah pengiriman | Ya | Ya | Tidak |
+| Edit paket Pending | Ya | Ya | Tidak |
+| Hapus paket Pending | Ya | Tidak | Tidak |
+| Pembaruan status | Ya | Ya | Tidak |
+| Tracking dan riwayat | Semua paket | Semua paket | Paket sendiri |
+| Laporan | Ya | Tidak | Tidak |
+| Manajemen pengguna | Ya | Tidak | Tidak |
+
+## Alur Status Pengiriman
+
+```text
+Pending
+   |
+Barang Diterima
+   |
+Dalam Proses
+   |
+Dalam Pengiriman
+   |
+Barang Tiba di Tujuan
+   |
+Berhasil Diterima
+```
+
+Sistem juga mendukung status Pengiriman Gagal, pengiriman ulang, dan Dikembalikan sesuai aturan transisi yang tersedia.
+
+## Arsitektur Sistem
+
+ShipTrack menggunakan arsitektur Model-Template-View (MTV).
+
+```text
+Browser
+   |
+URL Routing Django
+   |
+View / Form / Service
+   |
+Model / Django ORM
+   |
+SQLite Database
+```
+
+Template Django digunakan untuk menyajikan halaman HTML berdasarkan data yang diproses oleh View.
+
+## Struktur Folder Project
+
+```text
+ShipTrack_Django/
+├── accounts/
+├── customers/
+├── dashboard/
+├── docs/
+├── reports/
+├── screenshots/
+├── shipments/
+├── shiptrack/
+├── static/
+├── templates/
+├── tracking/
+├── .env.example
+├── .gitignore
+├── init_env.py
+├── manage.py
+├── README.md
+├── requirements.txt
+├── run.bat
+└── setup.bat
+```
+
+## Persyaratan Sistem
+
+- Windows 10 atau Windows 11.
+- Python 3.14.
+- Visual Studio Code.
+- Git.
+- Browser.
+- Koneksi internet untuk instalasi library.
+
+Project tidak membutuhkan XAMPP, MySQL, PostgreSQL, atau Node.js.
+
+## Instalasi Project Baru
+
+Clone repository:
 
 ```powershell
-py -3.12 -m venv .venv
+git clone https://github.com/aqilaschoolkuliah-star/ShipTrack-Sistem-Pengiriman-Barang-Django.git
+cd ShipTrack-Sistem-Pengiriman-Barang-Django
+```
+
+Pastikan Python tersedia:
+
+```powershell
+py -3.14 --version
+```
+
+Buat virtual environment di dalam folder repository:
+
+```powershell
+py -3.14 -m venv .venv
+```
+
+Instal library:
+
+```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Konfigurasi environment:
+
+```powershell
 .\.venv\Scripts\python.exe init_env.py
+```
+
+Migration database:
+
+```powershell
 .\.venv\Scripts\python.exe manage.py migrate
+```
+
+Buat data demonstrasi:
+
+```powershell
 .\.venv\Scripts\python.exe manage.py seed_demo
+```
+
+Periksa konfigurasi:
+
+```powershell
 .\.venv\Scripts\python.exe manage.py check
+```
+
+Jalankan server:
+
+```powershell
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Buka http://127.0.0.1:8000/ di browser. Tidak perlu XAMPP, Node.js, atau database server. Perintah di atas tidak membutuhkan aktivasi PowerShell. Alternatif: jalankan `setup.bat`, lalu `run.bat`. File `init_env.py` menghasilkan SECRET_KEY acak dan konfigurasi lokal `.env` jika belum ada. Jangan mengunggah `.env` atau database ke GitHub.
+Buka alamat berikut melalui browser:
 
-## Akun demonstrasi lokal
-| Role | Username | Password |
+http://127.0.0.1:8000/
+
+## Konfigurasi Aktual Komputer Pengembang
+
+Pada komputer pengembang, virtual environment berada satu tingkat di atas folder source code.
+
+```text
+ShipTrack_Django_Prak7-8RPL/
+├── .venv/
+└── ShipTrack_Django/
+    └── manage.py
+```
+
+Lokasi project:
+
+```powershell
+cd D:\ShipTrack_Django_Prak7-8RPL\ShipTrack_Django
+```
+
+Menjalankan kembali website:
+
+```powershell
+..\.venv\Scripts\python.exe manage.py runserver
+```
+
+Metode manual tersebut telah digunakan dalam implementasi dan pengujian lokal.
+
+File setup.bat dan run.bat versi awal masih menggunakan konfigurasi instalasi tersendiri dan perlu disesuaikan sebelum digunakan pada lingkungan aktual.
+
+## Akun Demonstrasi Lokal
+
+| Role | Username | Password Demo |
 |---|---|---|
 | Administrator | admin | ShipTrackAdmin2026! |
 | Petugas | petugas | ShipTrackPetugas2026! |
-| Pelanggan | pelanggan | ShipTrackPelanggan2026! |
 | Petugas kedua | petugas2 | ShipTrackPetugas2026! |
+| Pelanggan | pelanggan | ShipTrackPelanggan2026! |
 | Pelanggan kedua | pelanggan2 | ShipTrackPelanggan2026! |
 
-Seed menghasilkan 10 profil pelanggan dan 20 paket simulasi pada instalasi baru. Seed tidak mereset akun lama atau menggandakan paket yang masih ada. Hanya untuk DEBUG=True. Ganti kredensial sebelum penggunaan sungguhan; sistem ditujukan untuk demonstrasi lokal, bukan deployment produksi.
+Akun tersebut hanya digunakan untuk demonstrasi lokal.
 
-## Fitur dan peran
-Admin mengelola pelanggan, paket, akun, tracking dan laporan. Petugas menambah pelanggan/paket, mengedit paket Pending, memperbarui status, dan melihat data operasional. Pelanggan melihat paketnya sendiri. Admin dapat menghapus paket Pending saja. Edit paket dibatasi pada Pending untuk kedua peran staf agar snapshot pengiriman tidak berubah setelah diproses. Status hanya dapat diubah melalui modul status. Nomor resi dibentuk otomatis dengan kode acak dan constraint unik. Status dan riwayat disimpan dalam transaksi yang sama. CSV mengikuti filter laporan.
+Seed menghasilkan data awal berupa:
 
-## Arsitektur dan folder
-Browser → URL Django → views/forms/services → models/ORM → SQLite → template HTML.
-- `shiptrack/`: konfigurasi dan routing.
-- `accounts/`: role, akun, seed.
-- `customers/`: model dan CRUD pelanggan.
-- `shipments/`: model paket/riwayat, form, status, CRUD, tes.
-- `dashboard/`, `tracking/`, `reports/`: statistik, pelacakan, laporan.
-- `templates/`, `static/`: antarmuka.
-- `docs/`: panduan dan pengujian.
-- `screenshots/`: tempat menyimpan tangkapan layar aktual.
+- 5 akun pengguna.
+- 10 profil pelanggan.
+- 20 data pengiriman simulasi.
 
-## Pengujian
+Jumlah data dapat berubah setelah operasi CRUD.
+
+Seed hanya dijalankan pada DEBUG=True dan tidak mereset akun yang telah tersedia.
+
+## Pengujian Sistem
+
+Pengujian dilakukan menggunakan Python 3.14.4 dan Django 5.2.19.
+
+Perintah pengujian pada komputer pengembang:
+
 ```powershell
-.\.venv\Scripts\python.exe manage.py check
-.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
-.\.venv\Scripts\python.exe manage.py test
+..\.venv\Scripts\python.exe manage.py check
+..\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+..\.venv\Scripts\python.exe manage.py test
 ```
-Tes otomatis tersedia, tetapi belum dijalankan karena Django tidak tersedia pada lingkungan penyusunan ZIP. Sintaks Python diperiksa dengan compileall dan berhasil. Verifikasi browser, migration, kinerja, dan fitur secara lokal sebelum dikumpulkan. Lihat `docs/TESTING.md`.
+
+Untuk instalasi baru dengan virtual environment di dalam repository, gunakan .\.venv sebagai pengganti ..\.venv.
+
+### Hasil Pengujian Aktual
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Django System Check | No issues (0 silenced) |
+| Migration Check | No changes detected |
+| Total pengujian otomatis | 26 |
+| Pengujian berhasil | 26 |
+| Pengujian gagal | 0 |
+| Persentase keberhasilan otomatis | 100% |
+| Status akhir | OK |
+
+Pengujian mencakup autentikasi, hak akses, CRUD, nomor resi, tracking, pembaruan status, riwayat pengiriman, dashboard, dan filter laporan.
+
+Pengujian antarmuka dilakukan melalui Google Chrome. Tampilan dashboard mobile telah diperiksa, sedangkan pengujian responsivitas menyeluruh, Firefox, dan target kinerja masih memerlukan verifikasi tambahan.
+
+## Screenshot Website
+
+Sebanyak 18 tangkapan layar aktual tersedia pada folder [screenshots](screenshots/).
+
+### Halaman Login
+
+![Halaman Login](screenshots/01_Login.png)
+
+### Dashboard Administrator
+
+![Dashboard Administrator](screenshots/02_Dashboard_Administrator.png)
+
+### Data Pengiriman
+
+![Data Pengiriman](screenshots/04_Data_Pengiriman.png)
+
+### Hasil Tambah Pengiriman
+
+![Tambah Pengiriman](screenshots/05b_Hasil_Tambah_Pengiriman.png)
+
+### Tracking Barang
+
+![Tracking Barang](screenshots/12_Tracking_Barang.png)
+
+### Laporan Pengiriman
+
+![Laporan Pengiriman](screenshots/14_Laporan_Pengiriman.png)
+
+### Tampilan Mobile
+
+![Tampilan Mobile](screenshots/17_Tampilan_Mobile.png)
+
+Dokumentasi lengkap tersedia pada [README Screenshot](screenshots/README.md).
+
+## Keamanan Aplikasi
+
+- Django Authentication.
+- Pemeriksaan hak akses berdasarkan peran.
+- CSRF Protection.
+- Password hashing.
+- Validasi input.
+- Pembatasan akses paket pelanggan.
+- Nomor resi unik.
+- Transaksi database untuk pembaruan status dan riwayat.
+- Konfigurasi rahasia melalui file .env.
+
+File .env, db.sqlite3, dan virtual environment tidak boleh diunggah ke repository publik.
+
+Project ditujukan untuk demonstrasi lokal. Konfigurasi dan kredensial demonstrasi tidak boleh digunakan langsung pada lingkungan produksi.
 
 ## Troubleshooting
-- `py` tidak ditemukan: instal Python dan Python Launcher, atau gunakan interpreter Python yang kompatibel.
-- `No module named django`: ulangi instalasi dependency menggunakan interpreter `.venv`.
-- `no such table`: jalankan migrate.
-- Port 8000 terpakai: jalankan `manage.py runserver 8001` dan buka port 8001.
-- Login demo gagal: pastikan seed_demo telah berjalan; akun yang sudah ada tidak direset oleh seed.
-- Grafik tidak muncul: periksa internet/CDN; daftar angka fallback tetap ditampilkan.
 
-## GitHub dan pengumpulan
-Setelah menguji, simpan screenshot aktual halaman login, dashboard, data pengiriman, detail, tracking dan laporan di `screenshots/`. Buat repository kosong bernama `ShipTrack-Sistem-Pengiriman-Barang-Django`. Dari terminal folder project:
-```powershell
-git init
-git add .
-git commit -m "Implementasi ShipTrack Django"
-git branch -M main
-git remote add origin URL_REPOSITORY_ANDA
-git push -u origin main
-```
-Pastikan `.env`, `.venv` dan database lokal tidak ikut terunggah. Jika repository privat, berikan akses dosen. Rekam demonstrasi layar dengan wajah presenter. Kumpulkan PDF identitas, tema, judul, link GitHub, link video, dan tanggal melalui Classroom. Hosting tidak wajib. Tidak ada repository atau video yang telah diunggah oleh penyusun ZIP.
+| Masalah | Solusi |
+|---|---|
+| Python tidak ditemukan | Periksa py --version |
+| Django tidak ditemukan | Instal requirements.txt menggunakan interpreter virtual environment |
+| manage.py tidak ditemukan | Masuk ke folder source code |
+| No such table | Jalankan manage.py migrate |
+| Port 8000 digunakan | Jalankan manage.py runserver 8001 |
+| Login gagal | Periksa akun dan hasil seed_demo |
+| Grafik tidak tampil | Periksa koneksi CDN |
+| Aktivasi PowerShell diblokir | Gunakan interpreter virtual environment secara langsung |
+
+## Dokumentasi Project
+
+- [Source Code GitHub](https://github.com/aqilaschoolkuliah-star/ShipTrack-Sistem-Pengiriman-Barang-Django)
+- [Screenshot Website](screenshots/)
+- [Dokumentasi Pengujian](docs/TESTING.md)
+- [Panduan Pengguna](docs/USER_GUIDE.md)
+- [Dokumentasi Database](docs/DATABASE.md)
+
+## Video Demonstrasi
+
+Video demonstrasi project tersedia melalui tautan berikut:
+
+[Video Demonstrasi ShipTrack](https://drive.google.com/file/d/1SxmP3qLDKQIlo7lkTySkkxVcebBCqyAd/view?usp=sharing)
+
+## Kesimpulan
+
+ShipTrack berhasil diimplementasikan dan dijalankan secara lokal menggunakan Python 3.14.4, Django 5.2.19, serta SQLite.
+
+Sistem menyediakan pengelolaan pelanggan, pengiriman barang, pelacakan nomor resi, pembaruan status, dan laporan berdasarkan hak akses pengguna.
+
+Sebanyak 26 pengujian otomatis berhasil dijalankan. Source code dan dokumentasi screenshot telah diunggah ke GitHub sebagai bagian dari pengumpulan tugas praktikum.
+
+## Pengembang
+
+Arsyad Widad Aqila
+
+G.231.24.0086 - A2
+
+Teknik Informatika
+
+Universitas Semarang
+
+2026
