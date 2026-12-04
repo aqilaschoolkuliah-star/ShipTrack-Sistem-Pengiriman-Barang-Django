@@ -234,7 +234,46 @@ Menjalankan kembali website:
 
 Metode manual tersebut telah digunakan dalam implementasi dan pengujian lokal.
 
-File setup.bat dan run.bat versi awal masih menggunakan konfigurasi instalasi tersendiri dan perlu disesuaikan sebelum digunakan pada lingkungan aktual.
+
+## Instalasi dan Menjalankan Website Secara Otomatis
+
+File setup.bat dan run.bat telah diperbarui untuk mendukung Python 3.14 serta mendeteksi lokasi virtual environment secara otomatis, baik di dalam folder project maupun pada direktori induk.
+
+### Menjalankan setup otomatis
+
+```powershell
+.\setup.bat
+```
+
+Setup otomatis mencakup pemeriksaan Python, instalasi dependency, konfigurasi environment, migration database, pemeriksaan sistem Django, dan pemeriksaan dependency.
+
+Seed otomatis dilewati untuk mempertahankan data yang sudah tersedia. Untuk instalasi baru, jalankan seed_demo secara manual menggunakan interpreter virtual environment yang sesuai.
+
+### Menjalankan website secara otomatis
+
+```powershell
+.\run.bat
+```
+
+Buka website melalui browser:
+
+http://127.0.0.1:8000/
+
+### Hasil Pengujian Script Otomatis
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Python | 3.14.4 |
+| Django | 5.2.19 |
+| Eksekusi setup.bat | Berhasil |
+| Eksekusi run.bat | Berhasil |
+| Django System Check | No issues (0 silenced) |
+| Dependency Check | No broken requirements found |
+| Migration | No migrations to apply |
+| Akses website | HTTP 200 |
+
+Kedua script berhasil diuji pada lingkungan pengembangan lokal tanggal 4 Desember 2026. Pengujian instalasi baru dari repository belum dilakukan secara terpisah.
+
 
 ## Akun Demonstrasi Lokal
 
